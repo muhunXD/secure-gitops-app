@@ -1,3 +1,4 @@
 fastapi
 uvicorn
 
+PyYAML==5.3.1
